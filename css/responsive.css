@@ -1,0 +1,481 @@
+/* ===== ملف الاستجابة للشاشات المختلفة ===== */
+/* ===== إعدادات التصميم المتجاوب لموقع Gaming PC ASG ===== */
+
+/* ===== شاشات متوسطة الحجم (تابلت) - 1024px فما أقل ===== */
+@media (max-width: 1024px) {
+    /* تحسينات قسم الهيرو للشاشات المتوسطة */
+    .hero-content {
+        gap: 40px; /* تقليل المسافة بين النص والصورة */
+    }
+    
+    .hero-title {
+        font-size: 2.2rem; /* تقليل حجم العنوان الرئيسي */
+    }
+    
+    /* تحسينات قسم المميزات */
+    .features-grid {
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); /* بطاقات أصغر قليلاً */
+        gap: 25px; /* تقليل المسافة بين البطاقات */
+    }
+    
+    /* تحسينات قسم المنتجات */
+    .products-grid {
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); /* منتجات أصغر */
+        gap: 25px; /* تقليل المسافة بين المنتجات */
+    }
+    
+    /* تحسينات الفوتر */
+    .footer-content {
+        gap: 30px; /* تقليل المسافة بين أعمدة الفوتر */
+    }
+}
+
+/* ===== شاشات صغيرة (موبايل كبير) - 768px فما أقل ===== */
+@media (max-width: 768px) {
+    /* إعادة تنظيم قسم الهيرو */
+    .hero-content {
+        grid-template-columns: 1fr; /* عمود واحد بدلاً من عمودين */
+        text-align: center; /* توسيط النص */
+        gap: 40px; /* مسافة معقولة بين العناصر */
+    }
+    
+    /* إخفاء روابط التنقل العادية وإظهار زر القائمة */
+    .nav-links {
+        display: none; /* إخفاء القائمة العادية */
+        position: absolute; /* وضع مطلق للقائمة المنسدلة */
+        top: 100%; /* تحت شريط التنقل */
+        right: 0; /* محاذاة لليمين */
+        background: var(--gradient-overlay); /* خلفية متدرجة */
+        width: 100%; /* عرض كامل */
+        flex-direction: column; /* ترتيب عمودي */
+        padding: 20px; /* حشوة داخلية */
+        border-top: 1px solid rgba(0, 245, 212, 0.1); /* خط علوي */
+        backdrop-filter: blur(15px); /* تأثير ضبابي */
+    }
+    
+    .nav-links.active {
+        display: flex; /* إظهار القائمة عند التنشيط */
+    }
+    
+    .nav-links a {
+        padding: 12px 0; /* حشوة أكبر للروابط */
+        border-bottom: 1px solid rgba(255, 255, 255, 0.1); /* خط فاصل */
+        width: 100%; /* عرض كامل */
+        justify-content: center; /* توسيط المحتوى */
+    }
+    
+    .nav-links a:last-child {
+        border-bottom: none; /* إزالة الخط من آخر عنصر */
+    }
+    
+    /* إظهار زر القائمة المتنقلة */
+    .mobile-menu-btn {
+        display: block; /* إظهار زر القائمة */
+    }
+    
+    /* تعديلات حجم النص للشاشات الصغيرة */
+    .hero-title {
+        font-size: 2rem; /* تقليل حجم العنوان */
+    }
+    
+    .section-title {
+        font-size: 1.8rem; /* تقليل حجم عناوين الأقسام */
+    }
+    
+    /* تحسينات العد التنازلي */
+    .countdown {
+        gap: 10px; /* تقليل المسافة بين العناصر */
+    }
+    
+    .countdown-item {
+        min-width: 70px; /* عرض أصغر للعناصر */
+        padding: 15px; /* حشوة أقل */
+    }
+    
+    .countdown-number {
+        font-size: 1.8rem; /* تقليل حجم الأرقام */
+    }
+    
+    /* تحسينات قسم الدعوة للعمل */
+    .cta-title {
+        font-size: 1.8rem; /* تقليل حجم العنوان */
+    }
+    
+    /* تحويل الأزرار إلى عمودي في الشاشات الصغيرة */
+    .hero-buttons, 
+    .cta-buttons {
+        flex-direction: column; /* ترتيب عمودي */
+        align-items: center; /* توسيط الأفقي */
+    }
+    
+    .hero-buttons .btn,
+    .cta-buttons .btn {
+        width: 100%; /* عرض كامل */
+        max-width: 300px; /* أقصى عرض */
+        justify-content: center; /* توسيط المحتوى */
+    }
+    
+    /* إظهار أزرار التنقل في المعرض دائمًا في الشاشات الصغيرة */
+    .gallery-nav {
+        opacity: 1; /* إظهار الأزرار */
+        background: rgba(0, 0, 0, 0.7); /* خلفية أكثر قتامة */
+    }
+    
+    /* تحسينات الشريط العلوي */
+    .top-bar-content {
+        justify-content: center; /* توسيط المحتوى */
+    }
+    
+    .contact-info {
+        justify-content: center; /* توسيط معلومات الاتصال */
+    }
+    
+    /* تحسينات قسم المميزات */
+    .features-grid {
+        grid-template-columns: 1fr; /* عمود واحد */
+        gap: 20px; /* مسافة أقل */
+    }
+    
+    .feature-card {
+        padding: 25px; /* حشوة أقل */
+    }
+    
+    /* تحسينات الفوتر */
+    .footer-content {
+        grid-template-columns: 1fr; /* عمود واحد في الفوتر */
+        gap: 30px; /* مسافة بين الأعمدة */
+        text-align: center; /* توسيط النص */
+    }
+    
+    .footer-links a {
+        justify-content: center; /* توسيط روابط الفوتر */
+    }
+    
+    .contact-list li {
+        justify-content: center; /* توسيط معلومات الاتصال */
+    }
+    
+    .footer-social {
+        justify-content: center; /* توسيط وسائل التواصل */
+    }
+    
+    /* تحسينات الشريط الترويجي */
+    .top-bar-promo span {
+        font-size: 0.8rem; /* تقليل حجم الخط */
+    }
+    
+    /* تحسينات العلامات في قسم الهيرو */
+    .price-tag,
+    .discount-tag {
+        position: relative; /* تغيير الوضع إلى نسبي */
+        top: auto; /* إعادة تعيين الموضع */
+        left: auto; /* إعادة تعيين الموضع */
+        right: auto; /* إعادة تعيين الموضع */
+        display: inline-block; /* عرض كتلة داخلي */
+        margin: 10px 5px; /* مسافة حول العلامات */
+    }
+}
+
+/* ===== شاشات صغيرة جداً (موبايل صغير) - 480px فما أقل ===== */
+@media (max-width: 480px) {
+    /* تحسينات إضافية للشاشات الصغيرة جداً */
+    .top-bar-content {
+        flex-direction: column; /* ترتيب عمودي */
+        gap: 10px; /* مسافة بين العناصر */
+    }
+    
+    .contact-info {
+        justify-content: center; /* توسيط معلومات الاتصال */
+        flex-direction: column; /* ترتيب عمودي */
+        gap: 8px; /* مسافة أقل */
+    }
+    
+    .contact-info span {
+        font-size: 0.75rem; /* تقليل حجم نص الاتصال */
+    }
+    
+    /* تحسينات إضافية للهيرو */
+    .hero-title {
+        font-size: 1.8rem; /* تقليل إضافي للعنوان */
+    }
+    
+    .hero-subtitle {
+        font-size: 1rem; /* تقليل حجم النص الفرعي */
+    }
+    
+    .hero-badge {
+        font-size: 0.8rem; /* تقليل حجم الشارة */
+        padding: 6px 12px; /* حشوة أقل */
+    }
+    
+    /* تحسينات إضافية للعناوين */
+    .section-title {
+        font-size: 1.6rem; /* تقليل إضافي للعناوين */
+    }
+    
+    .section-subtitle {
+        font-size: 1rem; /* تقليل حجم النص الفرعي */
+    }
+    
+    /* تحسينات الحاوية */
+    .container {
+        padding: 0 15px; /* حشوة جانبية أقل */
+    }
+    
+    /* تحسينات البطاقات */
+    .feature-card, 
+    .product-card {
+        padding: 20px; /* حشوة داخلية أقل */
+    }
+    
+    /* تحسينات شبكة المنتجات */
+    .products-grid {
+        grid-template-columns: 1fr; /* عمود واحد فقط */
+    }
+    
+    /* تحسينات المعرض */
+    .product-gallery {
+        height: 200px; /* ارتفاع أقل للمعرض */
+    }
+    
+    .gallery-controls {
+        bottom: 10px; /* رفع النقاط قليلاً */
+    }
+    
+    /* تحسينات العد التنازلي */
+    .countdown {
+        gap: 8px; /* مسافة أقل بين العناصر */
+    }
+    
+    .countdown-item {
+        min-width: 60px; /* عرض أصغر */
+        padding: 12px; /* حشوة أقل */
+    }
+    
+    .countdown-number {
+        font-size: 1.6rem; /* تقليل حجم الأرقام */
+    }
+    
+    .countdown-label {
+        font-size: 0.7rem; /* تقليل حجم التسميات */
+    }
+    
+    /* تحسينات الأزرار */
+    .btn {
+        padding: 10px 20px; /* حشوة أقل للأزرار */
+        font-size: 0.85rem; /* تقليل حجم نص الأزرار */
+    }
+    
+    .btn-lg {
+        padding: 12px 24px; /* حشوة أقل للأزرار الكبيرة */
+    }
+    
+    /* تحسينات الفوتر */
+    .footer {
+        padding: 40px 0 20px; /* حشوة أقل */
+    }
+    
+    .footer-column h3 {
+        font-size: 1.2rem; /* تقليل حجم عناوين الفوتر */
+    }
+    
+    .footer-bottom {
+        font-size: 0.8rem; /* تقليل حجم نص حقوق النشر */
+    }
+    
+    /* تحسينات الشريط الترويجي */
+    .top-bar-promo {
+        padding: 6px 0; /* حشوة أقل */
+    }
+    
+    .top-bar-promo span {
+        font-size: 0.75rem; /* تقليل حجم النص */
+    }
+    
+    /* تحسينات الشعار */
+    .logo-main {
+        font-size: 1.3rem; /* تقليل حجم الشعار الرئيسي */
+    }
+    
+    .logo-sub {
+        font-size: 0.6rem; /* تقليل حجم الشعار الفرعي */
+    }
+    
+    .logo-icon {
+        width: 40px; /* عرض أصغر للأيقونة */
+        height: 40px; /* ارتفاع أصغر للأيقونة */
+        font-size: 1.1rem; /* حجم أيقونة أصغر */
+    }
+    
+    /* تحسينات قسم الدعوة للعمل */
+    .cta-title {
+        font-size: 1.6rem; /* تقليل حجم العنوان */
+    }
+    
+    .cta-subtitle {
+        font-size: 1rem; /* تقليل حجم النص الفرعي */
+    }
+}
+
+/* ===== شاشات عالية الدقة (ريتينا) ===== */
+@media (-webkit-min-device-pixel-ratio: 2), (min-resolution: 192dpi) {
+    /* تحسينات للشاشات عالية الدقة */
+    .hero-image img,
+    .product-image {
+        image-rendering: -webkit-optimize-contrast; /* تحسين جودة الصور */
+        image-rendering: crisp-edges; /* حواف حادة */
+    }
+}
+
+/* ===== اتجاه الشاشة (Portrait/Landscape) ===== */
+@media (max-height: 600px) and (orientation: landscape) {
+    /* تحسينات للشاشات الأفقية ذات الارتفاع المحدود */
+    .hero {
+        min-height: 100vh; /* ارتفاع كامل للشاشة */
+        padding: 40px 0; /* حشوة علوية وسفلية */
+    }
+    
+    .navbar {
+        position: relative; /* إلغاء التثبيت */
+    }
+    
+    .hero-content {
+        gap: 20px; /* تقليل المسافة */
+    }
+}
+
+/* ===== الطباعة ===== */
+@media print {
+    /* إخفاء العناصر غير الضرورية للطباعة */
+    .loading-screen,
+    .top-bar,
+    .top-bar-promo,
+    .navbar,
+    .mobile-menu-btn,
+    .gallery-controls,
+    .gallery-nav,
+    .counter,
+    .footer-social,
+    .btn {
+        display: none !important; /* إخفاء تام */
+    }
+    
+    /* تحسينات الألوان للطباعة */
+    body {
+        background: white !important; /* خلفية بيضاء */
+        color: black !important; /* نص أسود */
+    }
+    
+    .hero,
+    .features,
+    .featured-products,
+    .cta,
+    .footer {
+        background: white !important; /* خلفية بيضاء */
+        color: black !important; /* نص أسود */
+    }
+    
+    /* تحسينات النص للطباعة */
+    .hero-title,
+    .section-title,
+    .feature-title,
+    .product-title {
+        color: black !important; /* نص أسود للعناوين */
+    }
+    
+    .hero-subtitle,
+    .section-subtitle,
+    .feature-description,
+    .product-description {
+        color: #666 !important; /* نص رمزي للوصف */
+    }
+}
+
+/* ===== تحسينات خاصة لمتصفحات محددة ===== */
+
+/* متصفح Safari */
+@supports (-webkit-touch-callout: none) {
+    .hero {
+        min-height: -webkit-fill-available; /* استخدام الارتفاع المتاح في Safari */
+    }
+}
+
+/* متصفح Firefox */
+@-moz-document url-prefix() {
+    .navbar {
+        backdrop-filter: blur(15px) brightness(0.9); /* تحسين تأثير الضبابية في Firefox */
+    }
+}
+
+/* ===== تحسينات إضافية للشاشات الكبيرة جداً ===== */
+@media (min-width: 1440px) {
+    .container {
+        max-width: 1400px; /* توسيع الحاوية للشاشات الكبيرة */
+    }
+    
+    .hero-title {
+        font-size: 3rem; /* زيادة حجم العنوان للشاشات الكبيرة */
+    }
+    
+    .section-title {
+        font-size: 2.5rem; /* زيادة حجم عناوين الأقسام */
+    }
+}
+
+/* ===== تحسينات للوضع المظلم التلقائي ===== */
+@media (prefers-color-scheme: dark) {
+    /* تحسينات إضافية للوضع المظلم في المتصفحات التي تدعمه */
+    body {
+        background-color: var(--primary-dark); /* التأكد من الخلفية الداكنة */
+    }
+}
+
+/* ===== تحسينات للحركة المحدودة ===== */
+@media (prefers-reduced-motion: reduce) {
+    /* تقليل أو إزالة الحركات للمستخدمين الذين يفضلون ذلك */
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+    
+    .loading-screen {
+        transition: none; /* إزالة الانتقال */
+    }
+    
+    .feature-card,
+    .product-card,
+    .btn {
+        transition: none; /* إزالة تأثيرات الانتقال */
+    }
+}
+
+/* ===== تحسينات للرؤية العالية ===== */
+@media (prefers-contrast: high) {
+    /* تحسين التباين للمستخدمين الذين يفضلون التباين العالي */
+    :root {
+        --text-primary: #000000; /* نص أسود */
+        --text-secondary: #333333; /* نص رمزي داكن */
+        --primary-dark: #ffffff; /* خلفية بيضاء */
+        --primary-light: #f0f0f0; /* خلفية فاتحة */
+    }
+    
+    .navbar,
+    .footer {
+        background: #ffffff; /* خلفية بيضاء */
+        border-color: #000000; /* حدود سوداء */
+    }
+    
+    .btn-primary {
+        background: #000000; /* خلفية سوداء */
+        color: #ffffff; /* نص أبيض */
+    }
+    
+    .btn-outline {
+        border-color: #000000; /* حدود سوداء */
+        color: #000000; /* نص أسود */
+    }
+}

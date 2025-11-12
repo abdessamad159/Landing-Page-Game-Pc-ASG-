@@ -1,0 +1,886 @@
+/* ===== ملف الأنماط الرئيسي لموقع Gaming PC ASG ===== */
+/* ===== إعدادات CSS المخصصة والأنماط الأساسية ===== */
+
+/* نظام التحميل - شاشة التحميل الأولية */
+.loading-screen {
+    position: fixed; /* تثبيت الشاشة في مكانها */
+    top: 0; /* البدء من أعلى الصفحة */
+    left: 0; /* البدء من أقصى اليسار */
+    width: 100%; /* عرض كامل للشاشة */
+    height: 100%; /* ارتفاع كامل للشاشة */
+    background: #0a0a12; /* خلفية داكنة */
+    display: flex; /* استخدام Flexbox للتمركز */
+    justify-content: center; /* توسيط أفقي */
+    align-items: center; /* توسيط عمودي */
+    z-index: 9999; /* أعلى طبقة في الصفحة */
+    transition: opacity 0.5s ease; /* تأثير انتقالي عند الاختفاء */
+}
+
+.loading-content {
+    text-align: center; /* محاذاة النص في المنتصف */
+    color: white; /* لون النص أبيض */
+}
+
+.loading-logo {
+    font-size: 3rem; /* حجم كبير للأيقونة */
+    color: #00f5d4; /* لون أزرق مخضر */
+    margin-bottom: 20px; /* مسافة أسفل الأيقونة */
+}
+
+.loading-bar {
+    width: 200px; /* عرض شريط التحميل */
+    height: 4px; /* ارتفاع شريط التحميل */
+    background: rgba(255,255,255,0.2); /* خلفية شفافة للشريط */
+    border-radius: 10px; /* زوايا دائرية */
+    margin: 20px auto; /* مسافة وتوسيط */
+    overflow: hidden; /* إخفاء المحتوى الزائد */
+}
+
+.loading-progress {
+    height: 100%; /* ارتفاع كامل للشريط */
+    background: #00f5d4; /* لون التقدم */
+    width: 0%; /* البدء من الصفر */
+    transition: width 0.3s ease; /* تأثير انتقالي للتقدم */
+    border-radius: 10px; /* زوايا دائرية */
+}
+
+/* نظام الألوان المحسن - المتغيرات العالمية */
+:root {
+    /* الألوان الأساسية */
+    --primary-dark: #0a0a12; /* خلفية داكنة جداً */
+    --primary-light: #1a1a2e; /* خلفية داكنة */
+    --accent-primary: #00f5d4; /* لون التمييز الرئيسي */
+    --accent-secondary: #9b5de5; /* لون التمييز الثانوي */
+    --text-primary: #ffffff; /* نص رئيسي أبيض */
+    --text-secondary: #b8b8d1; /* نص ثانوي فاتح */
+    --text-accent: #00f5d4; /* نص مميز */
+    
+    /* التدرجات اللونية */
+    --gradient-primary: linear-gradient(135deg, var(--accent-primary) 0%, var(--accent-secondary) 100%);
+    --gradient-dark: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary-light) 100%);
+    --gradient-accent: linear-gradient(135deg, #00f5d4 0%, #00bbf9 50%, #9b5de5 100%);
+    --gradient-overlay: linear-gradient(135deg, rgba(10,10,18,0.95) 0%, rgba(26,26,46,0.9) 100%);
+    
+    /* الظلال */
+    --shadow-soft: 0 8px 32px rgba(0, 245, 212, 0.1);
+    --shadow-medium: 0 12px 40px rgba(0, 245, 212, 0.15);
+    --shadow-intense: 0 20px 50px rgba(0, 245, 212, 0.2);
+    
+    /* أنصاف الأقطار للزوايا الدائرية */
+    --radius-sm: 8px;
+    --radius-md: 12px;
+    --radius-lg: 16px;
+    --radius-xl: 24px;
+    --radius-full: 50%;
+    
+    /* تأثيرات الانتقال */
+    --transition-smooth: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    --transition-bounce: all 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+}
+
+/* إعادة تعيين CSS الأساسي */
+* {
+    margin: 0; /* إزالة الهوامش الافتراضية */
+    padding: 0; /* إزالة الحشوات الافتراضية */
+    box-sizing: border-box; /* نموذج الصندوق الشامل */
+}
+
+/* إعدادات HTML الأساسية */
+html {
+    scroll-behavior: smooth; /* تمرير سلس للروابط */
+    font-size: 16px; /* حجم الخط الأساسي */
+    line-height: 1.6; /* ارتفاع السطر */
+}
+
+/* إعدادات الجسم الرئيسية */
+body {
+    font-family: 'Tajawal', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    background-color: var(--primary-dark); /* خلفية داكنة */
+    color: var(--text-primary); /* نص أبيض */
+    overflow-x: hidden; /* منع التمرير الأفقي */
+    -webkit-font-smoothing: antialiased; /* تجانس الخطوط في Webkit */
+    -moz-osx-font-smoothing: grayscale; /* تجانس الخطوط في Firefox */
+}
+
+/* الحاوية الرئيسية */
+.container {
+    width: 100%; /* عرض كامل */
+    max-width: 1200px; /* أقصى عرض */
+    margin: 0 auto; /* توسيط أفقي */
+    padding: 0 20px; /* حشوة جانبية */
+}
+
+/* ===== الشريط العلوي المحسن ===== */
+.top-bar {
+    background: var(--gradient-overlay); /* خلفية متدرجة شفافة */
+    color: var(--text-primary); /* نص أبيض */
+    padding: 10px 0; /* حشوة علوية وسفلية */
+    font-size: 0.85rem; /* حجم خط صغير */
+    position: relative; /* وضع نسبي */
+    z-index: 1000; /* طبقة عالية */
+    backdrop-filter: blur(10px); /* تأثير ضبابي */
+    border-bottom: 1px solid rgba(0, 245, 212, 0.1); /* خط سفلي شفاف */
+}
+
+.top-bar-content {
+    display: flex; /* استخدام Flexbox */
+    justify-content: space-between; /* توزيع المساحة بين العناصر */
+    align-items: center; /* محاذاة رأسية في المنتصف */
+    flex-wrap: wrap; /* السماح بالتفاف العناصر */
+    gap: 10px; /* مسافة بين العناصر */
+}
+
+.contact-info {
+    display: flex; /* استخدام Flexbox */
+    gap: 20px; /* مسافة بين عناصر الاتصال */
+    align-items: center; /* محاذاة رأسية */
+    flex-wrap: wrap; /* التفاف عند الحاجة */
+}
+
+.contact-info span {
+    display: flex; /* استخدام Flexbox */
+    align-items: center; /* محاذاة رأسية */
+    gap: 8px; /* مسافة بين الأيقونة والنص */
+    transition: var(--transition-smooth); /* تأثير انتقالي */
+    color: var(--text-secondary); /* لون نص ثانوي */
+    font-size: 0.8rem; /* حجم خط صغير */
+}
+
+.contact-info span:hover {
+    color: var(--accent-primary); /* تغيير اللون عند التمرير */
+}
+
+.top-bar-promo {
+    background: var(--gradient-accent); /* خلفية متدرجة ملونة */
+    color: var(--primary-dark); /* نص داكن */
+    text-align: center; /* محاذاة النص في المنتصف */
+    padding: 8px 0; /* حشوة علوية وسفلية */
+    font-weight: 700; /* سمك خط عالي */
+    font-size: 0.85rem; /* حجم خط صغير */
+}
+
+/* ===== التنقل المحسن ===== */
+.navbar {
+    background: var(--gradient-overlay); /* خلفية متدرجة شفافة */
+    backdrop-filter: blur(15px); /* تأثير ضبابي أقوى */
+    position: sticky; /* تثبيت عند التمرير */
+    top: 0; /* التثبيت من الأعلى */
+    z-index: 1000; /* طبقة عالية */
+    transition: var(--transition-smooth); /* تأثير انتقالي */
+    border-bottom: 1px solid rgba(0, 245, 212, 0.1); /* خط سفلي */
+}
+
+.navbar.scrolled {
+    background: rgba(10, 10, 18, 0.98); /* خلفية أكثر تعتيمًا عند التمرير */
+}
+
+.navbar-content {
+    display: flex; /* استخدام Flexbox */
+    justify-content: space-between; /* توزيع المساحة */
+    align-items: center; /* محاذاة رأسية */
+    padding: 15px 0; /* حشوة علوية وسفلية */
+}
+
+/* تصميم الشعار */
+.logo {
+    display: flex; /* استخدام Flexbox */
+    align-items: center; /* محاذاة رأسية */
+    gap: 12px; /* مسافة بين الأيقونة والنص */
+    text-decoration: none; /* إزالة التزيين */
+    transition: var(--transition-smooth); /* تأثير انتقالي */
+}
+
+.logo:hover {
+    transform: translateY(-2px); /* رفع طفيف عند التمرير */
+}
+
+.logo-icon {
+    width: 45px; /* عرض ثابت */
+    height: 45px; /* ارتفاع ثابت */
+    background: var(--gradient-primary); /* خلفية متدرجة */
+    border-radius: var(--radius-md); /* زوايا دائرية */
+    display: flex; /* استخدام Flexbox */
+    align-items: center; /* توسيط عمودي */
+    justify-content: center; /* توسيط أفقي */
+    font-size: 1.3rem; /* حجم أيقونة */
+    color: var(--primary-dark); /* لون أيقونة داكن */
+}
+
+.logo-text {
+    display: flex; /* استخدام Flexbox */
+    flex-direction: column; /* ترتيب عمودي */
+}
+
+.logo-main {
+    font-size: 1.5rem; /* حجم خط كبير */
+    font-weight: 900; /* سمك خط عالي جداً */
+    color: var(--text-primary); /* لون نص أبيض */
+    line-height: 1; /* ارتفاع سطر مضغوط */
+}
+
+.logo-sub {
+    font-size: 0.7rem; /* حجم خط صغير */
+    color: var(--accent-primary); /* لون مميز */
+    font-weight: 600; /* سمك خط متوسط */
+    letter-spacing: 1px; /* تباعد بين الأحرف */
+}
+
+/* روابط التنقل */
+.nav-links {
+    display: flex; /* استخدام Flexbox */
+    gap: 25px; /* مسافة بين الروابط */
+    align-items: center; /* محاذاة رأسية */
+}
+
+.nav-links a {
+    color: var(--text-secondary); /* لون نص ثانوي */
+    text-decoration: none; /* إزالة التزيين */
+    font-weight: 600; /* سمك خط عالي */
+    padding: 8px 0; /* حشوة علوية وسفلية */
+    position: relative; /* وضع نسبي للخط السفلي */
+    transition: var(--transition-smooth); /* تأثير انتقالي */
+    font-size: 0.95rem; /* حجم خط */
+}
+
+.nav-links a::after {
+    content: ''; /* محتوى فارغ */
+    position: absolute; /* وضع مطلق */
+    bottom: 0; /* من الأسفل */
+    right: 0; /* من اليمين */
+    width: 0; /* بداية من الصفر */
+    height: 2px; /* ارتفاع الخط */
+    background: var(--gradient-primary); /* خلفية متدرجة */
+    transition: var(--transition-smooth); /* تأثير انتقالي */
+}
+
+.nav-links a:hover::after,
+.nav-links a.active::after {
+    width: 100%; /* توسيع الخط إلى 100% */
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+    color: var(--text-primary); /* تغيير لون النص */
+}
+
+/* أزرار التنقل */
+.nav-actions {
+    display: flex; /* استخدام Flexbox */
+    align-items: center; /* محاذاة رأسية */
+    gap: 15px; /* مسافة بين الأزرار */
+}
+
+/* أنماط الأزرار العامة */
+.btn {
+    display: inline-flex; /* عرض مرن داخلي */
+    align-items: center; /* محاذاة رأسية */
+    justify-content: center; /* توسيط أفقي */
+    padding: 12px 24px; /* حشوة داخلية */
+    border-radius: var(--radius-md); /* زوايا دائرية */
+    font-weight: 700; /* سمك خط عالي */
+    text-decoration: none; /* إزالة التزيين */
+    transition: var(--transition-smooth); /* تأثير انتقالي */
+    border: none; /* إزالة الحدود */
+    cursor: pointer; /* مؤشر يد */
+    font-size: 0.9rem; /* حجم خط */
+    gap: 8px; /* مسافة بين الأيقونة والنص */
+}
+
+.btn-primary {
+    background: var(--gradient-primary); /* خلفية متدرجة */
+    color: var(--primary-dark); /* لون نص داكن */
+}
+
+.btn-primary:hover {
+    transform: translateY(-3px); /* رفع عند التمرير */
+    box-shadow: var(--shadow-medium); /* إضافة ظل */
+}
+
+.btn-outline {
+    background-color: transparent; /* خلفية شفافة */
+    color: var(--accent-primary); /* لون نص مميز */
+    border: 2px solid var(--accent-primary); /* حدود ملونة */
+}
+
+.btn-outline:hover {
+    background-color: var(--accent-primary); /* خلفية ملونة عند التمرير */
+    color: var(--primary-dark); /* لون نص داكن */
+    transform: translateY(-3px); /* رفع عند التمرير */
+}
+
+.btn-lg {
+    padding: 14px 28px; /* حشوة أكبر */
+    font-size: 1rem; /* حجم خط أكبر */
+}
+
+.btn-sm {
+    padding: 8px 16px; /* حشوة أصغر */
+    font-size: 0.8rem; /* حجم خط أصغر */
+}
+
+.mobile-menu-btn {
+    display: none; /* إخفاء افتراضيًا */
+    background: none; /* إزالة الخلفية */
+    border: none; /* إزالة الحدود */
+    color: var(--text-primary); /* لون نص أبيض */
+    font-size: 1.5rem; /* حجم أيقونة كبير */
+    cursor: pointer; /* مؤشر يد */
+}
+
+/* ===== الهيرو المحسن ===== */
+.hero {
+    background: var(--gradient-overlay); /* خلفية متدرجة شفافة */
+    min-height: 80vh; /* ارتفاع أدنى */
+    display: flex; /* استخدام Flexbox */
+    align-items: center; /* توسيط عمودي */
+    position: relative; /* وضع نسبي */
+    overflow: hidden; /* إخفاء المحتوى الزائد */
+}
+
+.hero-content {
+    position: relative; /* وضع نسبي */
+    z-index: 2; /* طبقة فوق الخلفية */
+    display: grid; /* استخدام Grid */
+    grid-template-columns: 1fr 1fr; /* عمودين متساويين */
+    gap: 50px; /* مسافة بين الأعمدة */
+    align-items: center; /* محاذاة رأسية */
+}
+
+.hero-text {
+    padding: 20px 0; /* حشوة علوية وسفلية */
+}
+
+.hero-badge {
+    display: inline-flex; /* عرض مرن داخلي */
+    align-items: center; /* محاذاة رأسية */
+    background: rgba(0, 245, 212, 0.1); /* خلفية شفافة */
+    color: var(--accent-primary); /* لون نص مميز */
+    padding: 8px 16px; /* حشوة داخلية */
+    border-radius: var(--radius-full); /* زوايا دائرية كاملة */
+    font-weight: 700; /* سمك خط عالي */
+    margin-bottom: 20px; /* مسافة أسفلية */
+    border: 1px solid rgba(0, 245, 212, 0.3); /* حدود شفافة */
+    gap: 8px; /* مسافة بين الأيقونة والنص */
+    font-size: 0.85rem; /* حجم خط صغير */
+}
+
+.hero-title {
+    font-size: 2.5rem; /* حجم خط كبير جداً */
+    font-weight: 900; /* سمك خط عالي جداً */
+    line-height: 1.2; /* ارتفاع سطر مضغوط */
+    margin-bottom: 20px; /* مسافة أسفلية */
+    color: var(--text-primary); /* لون نص أبيض */
+}
+
+.hero-title span {
+    background: var(--gradient-accent); /* خلفية متدرجة ملونة */
+    -webkit-background-clip: text; /* اقتصاص الخلفية للنص */
+    -webkit-text-fill-color: transparent; /* نص شفاف */
+}
+
+.hero-subtitle {
+    font-size: 1.1rem; /* حجم خط متوسط */
+    color: var(--text-secondary); /* لون نص ثانوي */
+    margin-bottom: 30px; /* مسافة أسفلية */
+    line-height: 1.6; /* ارتفاع سطر مريح */
+}
+
+.hero-buttons {
+    display: flex; /* استخدام Flexbox */
+    gap: 15px; /* مسافة بين الأزرار */
+    flex-wrap: wrap; /* السماح بالتفاف */
+}
+
+.hero-image {
+    position: relative; /* وضع نسبي للعلامات */
+    text-align: center; /* توسيط الصورة */
+}
+
+.hero-image img {
+    max-width: 100%; /* أقصى عرض */
+    height: auto; /* ارتفاع تلقائي */
+    border-radius: var(--radius-lg); /* زوايا دائرية */
+}
+
+.price-tag {
+    position: absolute; /* وضع مطلق */
+    top: 20px; /* من الأعلى */
+    left: 20px; /* من اليسار */
+    background: var(--gradient-primary); /* خلفية متدرجة */
+    color: var(--primary-dark); /* لون نص داكن */
+    padding: 12px 20px; /* حشوة داخلية */
+    border-radius: var(--radius-md); /* زوايا دائرية */
+    font-weight: 800; /* سمك خط عالي جداً */
+    font-size: 1.5rem; /* حجم خط كبير */
+}
+
+.discount-tag {
+    position: absolute; /* وضع مطلق */
+    top: 20px; /* من الأعلى */
+    right: 20px; /* من اليمين */
+    background: var(--gradient-accent); /* خلفية متدرجة ملونة */
+    color: var(--primary-dark); /* لون نص داكن */
+    padding: 8px 16px; /* حشوة داخلية */
+    border-radius: var(--radius-md); /* زوايا دائرية */
+    font-weight: 700; /* سمك خط عالي */
+    font-size: 1rem; /* حجم خط */
+}
+
+/* ===== المميزات المحسنة ===== */
+.features {
+    background: var(--primary-dark); /* خلفية داكنة */
+    padding: 80px 0; /* حشوة علوية وسفلية كبيرة */
+}
+
+.section-title {
+    font-size: 2.2rem; /* حجم خط كبير */
+    font-weight: 900; /* سمك خط عالي جداً */
+    color: var(--text-primary); /* لون نص أبيض */
+    margin-bottom: 15px; /* مسافة أسفلية */
+    text-align: center; /* توسيط النص */
+}
+
+.section-title span {
+    background: var(--gradient-accent); /* خلفية متدرجة ملونة */
+    -webkit-background-clip: text; /* اقتصاص الخلفية للنص */
+    -webkit-text-fill-color: transparent; /* نص شفاف */
+}
+
+.section-subtitle {
+    font-size: 1.1rem; /* حجم خط متوسط */
+    color: var(--text-secondary); /* لون نص ثانوي */
+    max-width: 600px; /* أقصى عرض */
+    margin: 0 auto 50px; /* توسيط ومسافة أسفلية */
+    line-height: 1.6; /* ارتفاع سطر مريح */
+    text-align: center; /* توسيط النص */
+}
+
+.features-grid {
+    display: grid; /* استخدام Grid */
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); /* شبكة مرنة */
+    gap: 30px; /* مسافة بين البطاقات */
+}
+
+.feature-card {
+    background: rgba(26, 26, 46, 0.5); /* خلفية شبه شفافة */
+    border-radius: var(--radius-lg); /* زوايا دائرية */
+    padding: 30px; /* حشوة داخلية */
+    text-align: center; /* توسيط النص */
+    transition: var(--transition-smooth); /* تأثير انتقالي */
+    border: 1px solid rgba(0, 245, 212, 0.1); /* حدود شفافة */
+}
+
+.feature-card:hover {
+    transform: translateY(-5px); /* رفع عند التمرير */
+    border-color: rgba(0, 245, 212, 0.3); /* تغيير لون الحدود */
+}
+
+.feature-icon {
+    width: 70px; /* عرض ثابت */
+    height: 70px; /* ارتفاع ثابت */
+    background: rgba(0, 245, 212, 0.1); /* خلفية شفافة */
+    border-radius: var(--radius-full); /* زوايا دائرية كاملة */
+    display: flex; /* استخدام Flexbox */
+    align-items: center; /* توسيط عمودي */
+    justify-content: center; /* توسيط أفقي */
+    margin: 0 auto 20px; /* توسيط ومسافة أسفلية */
+    font-size: 1.8rem; /* حجم أيقونة كبير */
+    color: var(--accent-primary); /* لون أيقونة */
+    transition: var(--transition-smooth); /* تأثير انتقالي */
+}
+
+.feature-card:hover .feature-icon {
+    background: var(--gradient-primary); /* خلفية متدرجة عند التمرير */
+    color: var(--primary-dark); /* لون أيقونة داكن */
+}
+
+.feature-title {
+    font-size: 1.3rem; /* حجم خط متوسط */
+    font-weight: 700; /* سمك خط عالي */
+    margin-bottom: 15px; /* مسافة أسفلية */
+    color: var(--text-primary); /* لون نص أبيض */
+}
+
+.feature-description {
+    color: var(--text-secondary); /* لون نص ثانوي */
+    line-height: 1.6; /* ارتفاع سطر مريح */
+}
+
+/* ===== المنتجات المميزة ===== */
+.featured-products {
+    background: var(--gradient-dark); /* خلفية متدرجة داكنة */
+    padding: 80px 0; /* حشوة علوية وسفلية كبيرة */
+}
+
+.products-grid {
+    display: grid; /* استخدام Grid */
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); /* شبكة مرنة */
+    gap: 30px; /* مسافة بين المنتجات */
+}
+
+.product-card {
+    background: rgba(26, 26, 46, 0.5); /* خلفية شبه شفافة */
+    border-radius: var(--radius-lg); /* زوايا دائرية */
+    overflow: hidden; /* إخفاء المحتوى الزائد */
+    transition: var(--transition-smooth); /* تأثير انتقالي */
+    border: 1px solid rgba(0, 245, 212, 0.1); /* حدود شفافة */
+}
+
+.product-card:hover {
+    transform: translateY(-5px); /* رفع عند التمرير */
+    border-color: rgba(0, 245, 212, 0.3); /* تغيير لون الحدود */
+}
+
+.product-gallery {
+    position: relative; /* وضع نسبي للعناصر الداخلية */
+    height: 250px; /* ارتفاع ثابت */
+    overflow: hidden; /* إخفاء المحتوى الزائد */
+}
+
+.product-image {
+    position: absolute; /* وضع مطلق للتداخل */
+    top: 0; /* من الأعلى */
+    right: 0; /* من اليمين */
+    width: 100%; /* عرض كامل */
+    height: 100%; /* ارتفاع كامل */
+    object-fit: cover; /* تغطية المساحة */
+    transition: opacity 0.5s ease; /* تأثير انتقالي للشفافية */
+    opacity: 0; /* إخفاء افتراضي */
+}
+
+.product-image.active {
+    opacity: 1; /* إظهار الصورة النشطة */
+    z-index: 1; /* طبقة فوق الصور الأخرى */
+}
+
+.gallery-controls {
+    position: absolute; /* وضع مطلق */
+    bottom: 15px; /* من الأسفل */
+    left: 50%; /* من المنتصف أفقيًا */
+    transform: translateX(-50%); /* توسيط أفقي */
+    display: flex; /* استخدام Flexbox */
+    gap: 8px; /* مسافة بين النقاط */
+    z-index: 2; /* طبقة فوق الصور */
+}
+
+.gallery-dot {
+    width: 10px; /* عرض ثابت */
+    height: 10px; /* ارتفاع ثابت */
+    border-radius: 50%; /* شكل دائري */
+    background: rgba(255, 255, 255, 0.5); /* لون أبيض شفاف */
+    cursor: pointer; /* مؤشر يد */
+    transition: var(--transition-smooth); /* تأثير انتقالي */
+}
+
+.gallery-dot.active {
+    background: var(--accent-primary); /* لون مميز للنقطة النشطة */
+    transform: scale(1.2); /* تكبير طفيف */
+}
+
+.gallery-nav {
+    position: absolute; /* وضع مطلق */
+    top: 50%; /* من المنتصف عموديًا */
+    transform: translateY(-50%); /* توسيط عمودي */
+    background: rgba(0, 0, 0, 0.5); /* خلفية سوداء شفافة */
+    color: white; /* لون أبيض */
+    border: none; /* إزالة الحدود */
+    width: 35px; /* عرض ثابت */
+    height: 35px; /* ارتفاع ثابت */
+    border-radius: 50%; /* شكل دائري */
+    display: flex; /* استخدام Flexbox */
+    align-items: center; /* توسيط عمودي */
+    justify-content: center; /* توسيط أفقي */
+    cursor: pointer; /* مؤشر يد */
+    opacity: 0; /* إخفاء افتراضي */
+    transition: var(--transition-smooth); /* تأثير انتقالي */
+    z-index: 2; /* طبقة فوق الصور */
+}
+
+.product-gallery:hover .gallery-nav {
+    opacity: 1; /* إظهار الأزرار عند التمرير */
+}
+
+.gallery-prev {
+    right: 10px; /* وضع من اليمين */
+}
+
+.gallery-next {
+    left: 10px; /* وضع من اليسار */
+}
+
+.product-content {
+    padding: 20px; /* حشوة داخلية */
+}
+
+.product-category {
+    color: var(--accent-primary); /* لون مميز */
+    font-size: 0.8rem; /* حجم خط صغير */
+    font-weight: 600; /* سمك خط عالي */
+    margin-bottom: 8px; /* مسافة أسفلية */
+}
+
+.product-title {
+    font-size: 1.2rem; /* حجم خط متوسط */
+    font-weight: 700; /* سمك خط عالي */
+    margin-bottom: 10px; /* مسافة أسفلية */
+    color: var(--text-primary); /* لون نص أبيض */
+}
+
+.product-description {
+    color: var(--text-secondary); /* لون نص ثانوي */
+    font-size: 0.9rem; /* حجم خط صغير */
+    margin-bottom: 15px; /* مسافة أسفلية */
+    line-height: 1.5; /* ارتفاع سطر مضغوط */
+}
+
+.product-price {
+    font-size: 1.4rem; /* حجم خط كبير */
+    font-weight: 800; /* سمك خط عالي جداً */
+    color: var(--text-primary); /* لون نص أبيض */
+    margin-bottom: 15px; /* مسافة أسفلية */
+}
+
+.product-actions {
+    display: flex; /* استخدام Flexbox */
+    gap: 10px; /* مسافة بين الأزرار */
+}
+
+/* ===== معرض الصور المكبر ===== */
+.gallery-modal {
+    position: fixed; /* تثبيت في الشاشة */
+    top: 0; /* من الأعلى */
+    left: 0; /* من اليسار */
+    width: 100%; /* عرض كامل */
+    height: 100%; /* ارتفاع كامل */
+    background: rgba(0, 0, 0, 0.9); /* خلفية سوداء شفافة */
+    display: none; /* إخفاء افتراضي */
+    justify-content: center; /* توسيط أفقي */
+    align-items: center; /* توسيط عمودي */
+    z-index: 10000; /* أعلى طبقة في الصفحة */
+}
+
+.gallery-modal.active {
+    display: flex; /* إظهار عند التنشيط */
+}
+
+.modal-content {
+    position: relative; /* وضع نسبي للعناصر الداخلية */
+    max-width: 90%; /* أقصى عرض */
+    max-height: 90%; /* أقصى ارتفاع */
+}
+
+.modal-image {
+    max-width: 100%; /* أقصى عرض */
+    max-height: 80vh; /* أقصى ارتفاع */
+    border-radius: var(--radius-lg); /* زوايا دائرية */
+}
+
+.modal-close {
+    position: absolute; /* وضع مطلق */
+    top: -40px; /* خارج الإطار من الأعلى */
+    left: 0; /* من اليسار */
+    background: none; /* إزالة الخلفية */
+    border: none; /* إزالة الحدود */
+    color: white; /* لون أبيض */
+    font-size: 2rem; /* حجم كبير */
+    cursor: pointer; /* مؤشر يد */
+}
+
+.modal-nav {
+    position: absolute; /* وضع مطلق */
+    top: 50%; /* من المنتصف عموديًا */
+    transform: translateY(-50%); /* توسيط عمودي */
+    background: rgba(0, 0, 0, 0.5); /* خلفية سوداء شفافة */
+    color: white; /* لون أبيض */
+    border: none; /* إزالة الحدود */
+    width: 50px; /* عرض ثابت */
+    height: 50px; /* ارتفاع ثابت */
+    border-radius: 50%; /* شكل دائري */
+    font-size: 1.5rem; /* حجم أيقونة */
+    cursor: pointer; /* مؤشر يد */
+}
+
+.modal-prev {
+    right: 20px; /* وضع من اليمين */
+}
+
+.modal-next {
+    left: 20px; /* وضع من اليسار */
+}
+
+/* ===== العداد المحسن ===== */
+.counter {
+    background: var(--gradient-primary); /* خلفية متدرجة */
+    color: var(--primary-dark); /* لون نص داكن */
+    padding: 60px 0; /* حشوة علوية وسفلية */
+    text-align: center; /* توسيط النص */
+}
+
+.counter-title {
+    font-size: 2rem; /* حجم خط كبير */
+    font-weight: 800; /* سمك خط عالي جداً */
+    margin-bottom: 15px; /* مسافة أسفلية */
+}
+
+.counter-subtitle {
+    font-size: 1.1rem; /* حجم خط متوسط */
+    margin-bottom: 40px; /* مسافة أسفلية كبيرة */
+    opacity: 0.9; /* شفافية طفيفة */
+}
+
+.countdown {
+    display: flex; /* استخدام Flexbox */
+    gap: 15px; /* مسافة بين العناصر */
+    justify-content: center; /* توسيط أفقي */
+    margin-bottom: 30px; /* مسافة أسفلية */
+    flex-wrap: wrap; /* السماح بالتفاف */
+}
+
+.countdown-item {
+    background: rgba(255, 255, 255, 0.2); /* خلفية بيضاء شفافة */
+    padding: 20px; /* حشوة داخلية */
+    border-radius: var(--radius-md); /* زوايا دائرية */
+    text-align: center; /* توسيط النص */
+    min-width: 80px; /* عرض أدنى */
+}
+
+.countdown-number {
+    font-size: 2rem; /* حجم خط كبير */
+    font-weight: 800; /* سمك خط عالي جداً */
+    display: block; /* عرض كتلة */
+    line-height: 1; /* ارتفاع سطر مضغوط */
+    margin-bottom: 5px; /* مسافة أسفلية */
+}
+
+.countdown-label {
+    font-size: 0.8rem; /* حجم خط صغير */
+    font-weight: 600; /* سمك خط عالي */
+}
+
+/* ===== قسم الدعوة للعمل ===== */
+.cta {
+    background: var(--gradient-dark); /* خلفية متدرجة داكنة */
+    padding: 80px 0; /* حشوة علوية وسفلية كبيرة */
+    text-align: center; /* توسيط النص */
+}
+
+.cta-title {
+    font-size: 2.2rem; /* حجم خط كبير */
+    font-weight: 900; /* سمك خط عالي جداً */
+    margin-bottom: 20px; /* مسافة أسفلية */
+    line-height: 1.2; /* ارتفاع سطر مضغوط */
+}
+
+.cta-subtitle {
+    font-size: 1.1rem; /* حجم خط متوسط */
+    margin-bottom: 30px; /* مسافة أسفلية */
+    color: var(--text-secondary); /* لون نص ثانوي */
+    max-width: 600px; /* أقصى عرض */
+    margin-left: auto; /* توسيط أفقي */
+    margin-right: auto; /* توسيط أفقي */
+    line-height: 1.6; /* ارتفاع سطر مريح */
+}
+
+.cta-buttons {
+    display: flex; /* استخدام Flexbox */
+    gap: 15px; /* مسافة بين الأزرار */
+    justify-content: center; /* توسيط أفقي */
+    flex-wrap: wrap; /* السماح بالتفاف */
+}
+
+/* ===== الفوتر المحسن ===== */
+.footer {
+    background: var(--gradient-overlay); /* خلفية متدرجة شفافة */
+    color: var(--text-primary); /* لون نص أبيض */
+    padding: 60px 0 30px; /* حشوة علوية وسفلية */
+    border-top: 1px solid rgba(0, 245, 212, 0.1); /* خط علوي شفاف */
+}
+
+.footer-content {
+    display: grid; /* استخدام Grid */
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); /* شبكة مرنة */
+    gap: 40px; /* مسافة بين الأعمدة */
+    margin-bottom: 40px; /* مسافة أسفلية */
+}
+
+.footer-column h3 {
+    font-size: 1.3rem; /* حجم خط متوسط */
+    font-weight: 700; /* سمك خط عالي */
+    margin-bottom: 20px; /* مسافة أسفلية */
+    color: var(--accent-primary); /* لون مميز */
+}
+
+.footer-links {
+    list-style: none; /* إزالة التعداد */
+}
+
+.footer-links li {
+    margin-bottom: 10px; /* مسافة أسفلية بين العناصر */
+}
+
+.footer-links a {
+    color: var(--text-secondary); /* لون نص ثانوي */
+    text-decoration: none; /* إزالة التزيين */
+    transition: var(--transition-smooth); /* تأثير انتقالي */
+    display: flex; /* استخدام Flexbox */
+    align-items: center; /* محاذاة رأسية */
+    gap: 8px; /* مسافة بين الأيقونة والنص */
+    font-size: 0.9rem; /* حجم خط صغير */
+}
+
+.footer-links a:hover {
+    color: var(--accent-primary); /* تغيير اللون عند التمرير */
+}
+
+.contact-list {
+    list-style: none; /* إزالة التعداد */
+}
+
+.contact-list li {
+    display: flex; /* استخدام Flexbox */
+    align-items: flex-start; /* محاذاة من الأعلى */
+    gap: 12px; /* مسافة بين الأيقونة والنص */
+    margin-bottom: 15px; /* مسافة أسفلية */
+    color: var(--text-secondary); /* لون نص ثانوي */
+    font-size: 0.9rem; /* حجم خط صغير */
+}
+
+.contact-list i {
+    color: var(--accent-primary); /* لون أيقونة مميز */
+    margin-top: 2px; /* تعديل بسيط للمحاذاة */
+    width: 16px; /* عرض ثابت */
+}
+
+.footer-social {
+    display: flex; /* استخدام Flexbox */
+    gap: 12px; /* مسافة بين الأيقونات */
+    margin-top: 20px; /* مسافة علوية */
+}
+
+.social-link {
+    width: 40px; /* عرض ثابت */
+    height: 40px; /* ارتفاع ثابت */
+    background: rgba(0, 245, 212, 0.1); /* خلفية شفافة */
+    border-radius: var(--radius-md); /* زوايا دائرية */
+    display: flex; /* استخدام Flexbox */
+    align-items: center; /* توسيط عمودي */
+    justify-content: center; /* توسيط أفقي */
+    color: var(--accent-primary); /* لون أيقونة */
+    text-decoration: none; /* إزالة التزيين */
+    transition: var(--transition-smooth); /* تأثير انتقالي */
+    border: 1px solid rgba(0, 245, 212, 0.2); /* حدود شفافة */
+}
+
+.social-link:hover {
+    background: var(--gradient-primary); /* خلفية متدرجة عند التمرير */
+    color: var(--primary-dark); /* لون أيقونة داكن */
+    transform: translateY(-2px); /* رفع طفيف */
+}
+
+.footer-bottom {
+    border-top: 1px solid rgba(0, 245, 212, 0.1); /* خط علوي شفاف */
+    padding: 25px 0 0; /* حشوة علوية */
+    text-align: center; /* توسيط النص */
+    color: var(--text-secondary); /* لون نص ثانوي */
+    font-size: 0.85rem; /* حجم خط صغير */
+}

@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <!-- تعريف ترميز الأحرف واللغة -->
+    <meta charset="UTF-8">
+    <!-- إعدادات الاستجابة للشاشات المختلفة -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- عنوان الصفحة في المتصفح -->
+    <title>Gaming PC ASG - متجر أجهزة الجيمنغ المتكامل</title>
+    <!-- وصف الصفحة لمحركات البحث -->
+    <meta name="description" content="اكتشف أحدث أجهزة الجيمنغ وملحقاتها في المغرب. أداء استثنائي، أسعار تنافسية، وخدمة عملاء متميزة.">
+    
+    <!-- روابط المكتبات الخارجية -->
+    <!-- مكتبة Font Awesome للأيقونات -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- خط Tajawal للغة العربية -->
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800;900&display=swap" rel="stylesheet">
+    
+    <!-- روابط ملفات CSS الداخلية -->
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+    <!-- شاشة التحميل الأولية -->
+    <div class="loading-screen" id="loadingScreen">
+        <div class="loading-content">
+            <div class="loading-logo">
+                <i class="fas fa-gamepad"></i>
+            </div>
+            <h2>Gaming PC ASG</h2>
+            <p>جاري تحميل أفضل تجربة جيمنغ...</p>
+            <div class="loading-bar">
+                <div class="loading-progress" id="loadingProgress"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- الشريط العلوي للمعلومات -->
+    <div class="top-bar">
+        <div class="container top-bar-content">
+            <div class="contact-info">
+                <span><i class="fas fa-phone"></i> +212 77844-9363</span>
+                <span><i class="fas fa-envelope"></i> abdessamadguia11@gmail.com</span>
+                <span><i class="fas fa-map-marker-alt"></i> المغرب</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- شريط العروض الترويجية -->
+    <div class="top-bar-promo">
+        <span><i class="fas fa-shipping-fast"></i> توصيل مجاني لجميع أنحاء المغرب | <i class="fas fa-clock"></i> العرض ساري حتى نهاية الشهر</span>
+    </div>
+
+    <!-- شريط التنقل الرئيسي -->
+    <nav class="navbar">
+        <div class="container navbar-content">
+            <!-- شعار الموقع -->
+            <a href="#" class="logo">
+                <div class="logo-icon">
+                    <i class="fas fa-gamepad"></i>
+                </div>
+                <div class="logo-text">
+                    <div class="logo-main">Gaming PC ASG</div>
+                    <div class="logo-sub">PREMIUM GAMING</div>
+                </div>
+            </a>
+            
+            <!-- روابط التنقل -->
+            <div class="nav-links">
+                <a href="#" class="active"><i class="fas fa-home"></i> الرئيسية</a>
+                <a href="#features"><i class="fas fa-star"></i> المميزات</a>
+                <a href="#products"><i class="fas fa-desktop"></i> المنتجات</a>
+                <a href="#contact"><i class="fas fa-headset"></i> اتصل بنا</a>
+            </div>
+            
+            <!-- أزرار التنقل -->
+            <div class="nav-actions">
+                <a href="#cta" class="btn btn-primary">
+                    <i class="fas fa-shopping-cart"></i>
+                    اطلب الآن
+                </a>
+            </div>
+
+            <!-- زر القائمة المتنقلة (يظهر على الشاشات الصغيرة) -->
+            <button class="mobile-menu-btn">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </nav>
+
+    <!-- قسم الهيرو (القسم الرئيسي) -->
+    <section class="hero">
+        <div class="container hero-content">
+            <div class="hero-text">
+                <!-- شارة العرض الخاص -->
+                <span class="hero-badge"><i class="fas fa-bolt"></i> العرض الخاص</span>
+                <!-- العنوان الرئيسي -->
+                <h1 class="hero-title">ارتقِ <span>بمستوى الجيمنغ</span> إلى الاحترافية</h1>
+                <!-- الوصف -->
+                <p class="hero-subtitle">اكتشف أحدث أجهزة الجيمنغ وملحقاتها بأسعار تنافسية. جودة عالية، أداء متميز، وتجربة جيمنغ لا تُنسى مع ضمان وشحن مجاني.</p>
+                
+                <!-- أزرار الهيرو -->
+                <div class="hero-buttons">
+                    <a href="#products" class="btn btn-primary btn-lg">
+                        <i class="fas fa-shopping-cart"></i>
+                        تسوق الآن
+                    </a>
+                    <a href="#features" class="btn btn-outline btn-lg">
+                        <i class="fas fa-info-circle"></i>
+                        المميزات
+                    </a>
+                </div>
+            </div>
+            
+            <!-- صورة الهيرو -->
+            <div class="hero-image">
+                <div class="price-tag">12,500 درهم</div>
+                <div class="discount-tag">وفر 25%</div>
+                <img src="image/pcgamer.webp" alt="كمبيوتر جيمنغ" loading="lazy">
+            </div>
+        </div>
+    </section>
+
+    <!-- قسم المميزات -->
+    <section class="features" id="features">
+        <div class="container">
+            <h2 class="section-title">لماذا <span>Gaming PC ASG</span>؟</h2>
+            <p class="section-subtitle">نقدم لك أفضل الخدمات والمنتجات لتجربة جيمنغ استثنائية</p>
+            
+            <!-- شبكة المميزات -->
+            <div class="features-grid">
+                <!-- بطاقة ميزة 1 -->
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <h3 class="feature-title">ضمان شامل</h3>
+                    <p class="feature-description">جميع منتجاتنا تأتي بضمان يصل إلى 3 سنوات مع خدمة صيانة مجانية خلال فترة الضمان</p>
+                </div>
+                
+                <!-- بطاقة ميزة 2 -->
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-shipping-fast"></i>
+                    </div>
+                    <h3 class="feature-title">توصيل سريع</h3>
+                    <p class="feature-description">خدمة توصيل مجانية وسريعة لجميع أنحاء المغرب خلال 2-3 أيام عمل فقط</p>
+                </div>
+                
+                <!-- بطاقة ميزة 3 -->
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-headset"></i>
+                    </div>
+                    <h3 class="feature-title">دعم فني 24/7</h3>
+                    <p class="feature-description">فريق دعم فني متخصص متاح على مدار الساعة لمساعدتك في أي استفسار فني</p>
+                </div>
+                
+                <!-- بطاقة ميزة 4 -->
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-credit-card"></i>
+                    </div>
+                    <h3 class="feature-title">تقسيط ميسر</h3>
+                    <p class="feature-description">إمكانية التقسيط على 6 أو 12 شهر بدون فوائد عبر البنوك المشاركة</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- قسم المنتجات المميزة -->
+    <section class="featured-products" id="products">
+        <div class="container">
+            <h2 class="section-title">المنتجات <span>الأكثر مبيعاً</span></h2>
+            <p class="section-subtitle">اكتشف تشكيلتنا المميزة من منتجات الجيمنغ الأكثر طلباً</p>
+            
+            <!-- شبكة المنتجات -->
+            <div class="products-grid">
+                <!-- منتج 1: ماوس جيمنغ -->
+                <div class="product-card" data-product="mouse">
+                    <div class="product-gallery">
+                        <!-- صور المنتج -->
+                        <img src="image/sourie/1.jpg" alt="ماوس جيمنغ - صورة 1" class="product-image active" loading="lazy">
+                        <img src="image/sourie/2.jpg" alt="ماوس جيمنغ - صورة 2" class="product-image" loading="lazy">
+                        <img src="image/sourie/3.jpg" alt="ماوس جيمنغ - صورة 3" class="product-image" loading="lazy">
+                        
+                        <!-- أزرار التنقل في المعرض -->
+                        <button class="gallery-nav gallery-prev">❮</button>
+                        <button class="gallery-nav gallery-next">❯</button>
+                        
+                        <!-- نقاط التحكم في المعرض -->
+                        <div class="gallery-controls">
+                            <div class="gallery-dot active" data-index="0"></div>
+                            <div class="gallery-dot" data-index="1"></div>
+                            <div class="gallery-dot" data-index="2"></div>
+                        </div>
+                    </div>
+                    <div class="product-content">
+                        <div class="product-category">ملحقات جيمنغ</div>
+                        <h3 class="product-title">ماوس جيمنغ محترف - Logitech G502</h3>
+                        <p class="product-description">ماوس دقيق مع إضاءة RGB، 11 زر قابلة للبرمجة، مستشعر HERO 25K DPI</p>
+                        <div class="product-price">450 درهم</div>
+                        <div class="product-actions">
+                            <a href="#" class="btn btn-primary btn-sm">أضف إلى السلة</a>
+                            <a href="#" class="btn btn-outline btn-sm">عرض التفاصيل</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- منتج 2: كيبورد جيمنغ -->
+                <div class="product-card" data-product="keyboard">
+                    <div class="product-gallery">
+                        <img src="image/clavier/A1.jpg" alt="كيبورد جيمنغ - صورة 1" class="product-image active" loading="lazy">
+                        <img src="image/clavier/A2.jpg" alt="كيبورد جيمنغ - صورة 2" class="product-image" loading="lazy">
+                        <img src="image/clavier/A3.jpg" alt="كيبورد جيمنغ - صورة 3" class="product-image" loading="lazy">
+                        
+                        <button class="gallery-nav gallery-prev">❮</button>
+                        <button class="gallery-nav gallery-next">❯</button>
+                        
+                        <div class="gallery-controls">
+                            <div class="gallery-dot active" data-index="0"></div>
+                            <div class="gallery-dot" data-index="1"></div>
+                            <div class="gallery-dot" data-index="2"></div>
+                        </div>
+                    </div>
+                    <div class="product-content">
+                        <div class="product-category">ملحقات جيمنغ</div>
+                        <h3 class="product-title">لوحة مفاتيح ميكانيكية - Redragon Kumara</h3>
+                        <p class="product-description">لوحة مفاتيح ميكانيكية بإضاءة RGB كاملة، مفاتيح Outemu Blue، تصميم مضاد للرش</p>
+                        <div class="product-price">600 درهم</div>
+                        <div class="product-actions">
+                            <a href="#" class="btn btn-primary btn-sm">أضف إلى السلة</a>
+                            <a href="#" class="btn btn-outline btn-sm">عرض التفاصيل</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- منتج 3: كمبيوتر جيمنغ -->
+                <div class="product-card" data-product="pc">
+                    <div class="product-gallery">
+                        <img src="image/pcrtx4090/B1.jpg" alt="كمبيوتر جيمنغ - صورة 1" class="product-image active" loading="lazy">
+                        <img src="image/pcrtx4090/B2.jpg" alt="كمبيوتر جيمنغ - صورة 2" class="product-image" loading="lazy">
+                        <img src="image/pcrtx4090/B3.jpg" alt="كمبيوتر جيمنغ - صورة 3" class="product-image" loading="lazy">
+                        
+                        <button class="gallery-nav gallery-prev">❮</button>
+                        <button class="gallery-nav gallery-next">❯</button>
+                        
+                        <div class="gallery-controls">
+                            <div class="gallery-dot active" data-index="0"></div>
+                            <div class="gallery-dot" data-index="1"></div>
+                            <div class="gallery-dot" data-index="2"></div>
+                        </div>
+                    </div>
+                    <div class="product-content">
+                        <div class="product-category">أجهزة جيمنغ</div>
+                        <h3 class="product-title">كمبيوتر جيمنغ RTX 4090 - Intel i9</h3>
+                        <p class="product-description">أداء خارق مع معالج Intel i9، كرت شاشة RTX 4090، 32GB RAM، تخزين 2TB SSD</p>
+                        <div class="product-price">12,500 درهم</div>
+                        <div class="product-actions">
+                            <a href="#" class="btn btn-primary btn-sm">أضف إلى السلة</a>
+                            <a href="#" class="btn btn-outline btn-sm">عرض التفاصيل</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- معرض الصور المكبر -->
+    <div class="gallery-modal" id="galleryModal">
+        <div class="modal-content">
+            <button class="modal-close" id="modalClose">×</button>
+            <img src="" alt="" class="modal-image" id="modalImage">
+            <button class="modal-nav modal-prev" id="modalPrev">❮</button>
+            <button class="modal-nav modal-next" id="modalNext">❯</button>
+        </div>
+    </div>
+
+    <!-- قسم العد التنازلي للعرض -->
+    <section class="counter">
+        <div class="container">
+            <h2 class="counter-title">العرض الخاص ينتهي قريباً!</h2>
+            <p class="counter-subtitle">لا تفوت فرصة الحصول على خصم 25% على جميع منتجات الجيمنغ</p>
+            
+            <!-- العد التنازلي -->
+            <div class="countdown">
+                <div class="countdown-item">
+                    <span class="countdown-number" id="days">05</span>
+                    <span class="countdown-label">أيام</span>
+                </div>
+                <div class="countdown-item">
+                    <span class="countdown-number" id="hours">18</span>
+                    <span class="countdown-label">ساعات</span>
+                </div>
+                <div class="countdown-item">
+                    <span class="countdown-number" id="minutes">45</span>
+                    <span class="countdown-label">دقائق</span>
+                </div>
+                <div class="countdown-item">
+                    <span class="countdown-number" id="seconds">30</span>
+                    <span class="countdown-label">ثواني</span>
+                </div>
+            </div>
+            
+            <!-- زر الاستفادة من العرض -->
+            <a href="#cta" class="btn btn-outline btn-lg">
+                <i class="fas fa-bolt"></i>
+                استفد من العرض الآن
+            </a>
+        </div>
+    </section>
+
+    <!-- قسم الدعوة للعمل -->
+    <section class="cta" id="cta">
+        <div class="container">
+            <h2 class="cta-title">جاهز لرفع مستوى الجيمنغ الخاص بك؟</h2>
+            <p class="cta-subtitle">انضم إلى آلاف اللاعبين الراضين عن أداء أجهزتنا. اطلب الآن واستفد من العرض المميز قبل انتهاء المهلة.</p>
+            
+            <!-- أزرار الاتصال -->
+            <div class="cta-buttons">
+                <a href="tel:+212778449363" class="btn btn-primary btn-lg">
+                    <i class="fas fa-phone"></i>
+                    اتصل بنا للطلب
+                </a>
+                <a href="https://wa.me/212778449363" class="btn btn-outline btn-lg" target="_blank">
+                    <i class="fab fa-whatsapp"></i>
+                    واتساب للطلب
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- الفوتر (التذييل) -->
+    <footer class="footer" id="contact">
+        <div class="container">
+            <!-- محتوى الفوتر -->
+            <div class="footer-content">
+                <!-- العمود 1: معلومات عن الشركة -->
+                <div class="footer-column">
+                    <h3>عن Gaming PC ASG</h3>
+                    <p>الوجهة الأولى لمحبي الجيمنغ في المغرب. نقدم أحدث المنتجات وأفضل العروض مع خدمة عملاء متميزة.</p>
+                    <!-- روابط وسائل التواصل الاجتماعي -->
+                    <div class="footer-social">
+                        <a href="https://www.facebook.com/share/1A3HitD8RM/" class="social-link" target="_blank">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                        <a href="https://github.com/abdessamad159" class="social-link" target="_blank">
+                            <i class="fab fa-github"></i>
+                        </a>
+                        <a href="https://www.instagram.com/abdeasg?igsh=MWw0NG1rZ3oyeGpmYw==" class="social-link" target="_blank">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a href="https://khamsat.com/user/abdessamad_guia" class="social-link" target="_blank">
+                            <i class="fas fa-handshake"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- العمود 2: روابط سريعة -->
+                <div class="footer-column">
+                    <h3>روابط سريعة</h3>
+                    <ul class="footer-links">
+                        <li><a href="#"><i class="fas fa-chevron-left"></i> الرئيسية</a></li>
+                        <li><a href="#features"><i class="fas fa-chevron-left"></i> المميزات</a></li>
+                        <li><a href="#products"><i class="fas fa-chevron-left"></i> المنتجات</a></li>
+                        <li><a href="#contact"><i class="fas fa-chevron-left"></i> اتصل بنا</a></li>
+                    </ul>
+                </div>
+                
+                <!-- العمود 3: خدمة العملاء -->
+                <div class="footer-column">
+                    <h3>خدمة العملاء</h3>
+                    <ul class="footer-links">
+                        <li><a href="#"><i class="fas fa-chevron-left"></i> سياسة الإرجاع</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-left"></i> الشحن والتوصيل</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-left"></i> الأسئلة الشائعة</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-left"></i> الدعم الفني</a></li>
+                    </ul>
+                </div>
+                
+                <!-- العمود 4: معلومات الاتصال -->
+                <div class="footer-column">
+                    <h3>اتصل بنا</h3>
+                    <ul class="contact-list">
+                        <li>
+                            <i class="fas fa-phone"></i>
+                            <span>+212 77844-9363</span>
+                        </li>
+                        <li>
+                            <i class="fas fa-envelope"></i>
+                            <span>abdessamadguia11@gmail.com</span>
+                        </li>
+                        <li>
+                            <i class="fas fa-map-marker-alt"></i>
+                            <span>المغرب</span>
+                        </li>
+                        <li>
+                            <i class="fas fa-clock"></i>
+                            <span>الأحد - الخميس: 9 ص - 10 م</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            
+            <!-- قسم حقوق النشر -->
+            <div class="footer-bottom">
+                <p>جميع الحقوق محفوظة &copy; 2023 Gaming PC ASG - متجر أجهزة الجيمنغ في المغرب</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- روابط ملفات JavaScript -->
+    <script src="js/main.js"></script>
+    <script src="js/gallery.js"></script>
+    <script src="js/countdown.js"></script>
+</body>
+</html>
